@@ -132,6 +132,8 @@
 
   /* ═══ 담당자 / 동기화 (추가) ═══ */
   .mebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0 4px}
+.init.freebtn{background:#fff;border:1.5px dashed var(--line,#D8D2C8);color:#8A8178;font-weight:400;}
+.init.freebtn:active{background:#F2EEE7;}
   .melbl{font-size:11px;color:var(--muted);white-space:nowrap}
   .init{width:34px;height:34px;border-radius:50%;border:1.5px dashed #D8D2C8;background:#fff;
         font-family:inherit;font-size:14px;font-weight:600;color:#B4ADA2;cursor:pointer;
@@ -266,7 +268,7 @@
   </div>
 
   <div class="mebar" id="meBar"></div>
-  <div class="needme" id="needMe" style="display:none">내 글자를 먼저 눌러주세요. 누가 했는지 같이 남아서, 다음 사람이 안 겹치게 이어서 할 수 있어요.</div>
+  <div class="needme" id="needMe" style="display:none">내 글자를 먼저 눌러주세요. 명단에 없으면 <b>✎</b> 를 눌러 이름을 적으면 됩니다. 누가 했는지 같이 남아서, 다음 사람이 안 겹치게 이어서 할 수 있어요.</div>
   <div class="syncline"><span class="sdot" id="sdot"></span><span id="slbl">불러오는 중…</span><span class="todayteam" id="teamLbl"></span></div>
 
   <div class="applinks">
@@ -295,6 +297,13 @@
         손님 한 분을 놓치면 <b>결제 하나가 아니라 리뷰 하나와 그 리뷰가 데려올 다음 손님까지</b> 같이 잃습니다.
         <b>둘이 같이 안쪽으로 들어가지 않기.</b>
       </div>
+      <div class="rule-card soft">
+        <div class="rc-hd">🤝 손님을 맞을 때 — 호텔이라고 생각하세요</div>
+        <b>「이 사람한테 맡겨도 되겠다」</b>는 느낌을 주는 표정, 그리고 <b>친구가 찾아온 듯한 얼굴</b>로 반겨주세요. 둘 다 필요합니다.<br><br>
+        <b>목소리 크기가 생각보다 중요합니다.</b> 너무 크면 안쪽에서 쉬고 있는 손님이 불편해지고,
+        너무 작으면 손님은 「이 사람이 자신이 없구나」로 받아들입니다.<br>
+        <b>당당한 눈빛으로, 또렷하게.</b> 우물거리지 않기.
+      </div>
       <div class="note">* 청결이 신뢰다 — 내가 "더럽다"고 느끼면 고객은 더 크게 본다. 보이는 곳부터 착실히.</div>
 
       <div class="sec-hd">출근</div>
@@ -305,34 +314,41 @@
       <div class="sec-hd">대기실</div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">철문 열기 + 노티스 부착</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">조명 모두 켜기 (메인 + 간접)</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">환기 (창문 열기)</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">환기 — 필라테스 쪽과 3층 쪽을 <b>같이</b> 열기</div><div class="sub">한쪽만 열면 바람이 안 통합니다. 양쪽을 같이 열어야 공기가 가로질러 빠져나갑니다.</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">5~10분 순환시킨 뒤 창문 닫기</div><div class="sub">손님 오시기 전에 닫아두기 — 열어둔 채로 맞으면 춥습니다</div></div></div>
 
       <div class="sec-hd">3층 페이셜 방 — <span class="season-tag st-winter">❄️ 겨울</span></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">보일러 켜기 (1번, 2번)</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">라디에이터 켜기</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">장판 켜기 (예약 고객 수에 맞춰)</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">보일러 켜기 — 그날 날씨 보고 1번만 또는 1·2번</div><div class="sub">추운 날은 둘 다, 포근한 날은 1번만. 매일 똑같이 켜지 않아도 됩니다.</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">라디에이터(히터) 켜기</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">전기장판 — 창문 쪽 안쪽 자리부터</div><div class="sub"><span class="warn-txt">안쪽에 눕는 손님이 제일 춥습니다.</span> 예약이 있으면 손님 도착 <b>전에</b> 미리 켜두기</div></div></div>
 
       <div class="sec-hd">3층 페이셜 방 — <span class="season-tag st-summer">☀️ 여름</span></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">창문형 에어컨 켜기</div><div class="sub"><span class="warn-txt">⚠ 누워있는 고객은 춥다 — 너무 낮은 온도 설정 금지</span></div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">창문형 에어컨 켜기</div><div class="sub"><span class="warn-txt">⚠ 누워있는 고객은 춥다 — 너무 낮은 온도 설정 금지.</span> 그날 온도에 맞춰 조절</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">다이슨 선풍기 1단 — 유리문 방면 회전</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">전기장판 전부 꺼져 있는지 확인</div></div></div>
 
       <div class="sec-hd">3층 페이셜 방 — 공통</div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">향 + 라이터 준비</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">배경음악 켜기 (가야금 산조)</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">배경음악 켜기 — <b>가야금 산조</b></div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">해면을 넉넉히 물에 적셔 준비</div></div></div>
 
-      <div class="sec-hd">4층 바디케어 방 <span class="badge badge-body">바디 예약 있는 날</span></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">세라젬 전원 ON + 정상 작동 확인</div><div class="sub">코스 세팅 화면 준비</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">온열 도기 예열 (복부용)</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">가운·수건·사물함 키 재고 확인</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">냉장고에 수분팩 시원하게 넣기</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">향(동백·편백) 디퓨징 + 음악 + 조도 다운</div><div class="sub">"리트리트" 느낌 통일</div></div></div>
-
-
-      <div class="sec-hd">응대 준비</div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">창문 닫기 (대기실 + 필라테스 방)</div></div></div>
+      <div class="sec-hd">3층 응대실</div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">응대실 정리 — 손님 눈에 보이는 것부터</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">배경음악 켜기 — <b>자연의 소리</b></div><div class="sub">페이셜 방은 가야금 산조, 응대실은 자연의 소리</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">컴퓨터 켜고 체크리스트 앱 열어두기</div><div class="sub">laurel-care 앱 — 손님 오시면 이름만 확인하면 되게 미리 띄워두기</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">차 준비 (계절별)</div><div class="sub"><span class="season-tag st-winter" style="margin:0">❄️ 겨울</span> 포트 물 끓여 따뜻한 차 · 찻주전자에 꽃 넣고 준비<br><span class="season-tag st-summer" style="margin:0">☀️ 여름</span> 미리 준비해둔 시원한 차 만들거나 채워두기</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">태블릿 체크리스트 앱 켜놓기</div><div class="sub">laurel-care 앱</div></div></div>
+
+      <div class="sec-hd">4층 바디케어 방 <span class="badge badge-body">바디 예약 있는 날</span></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">세라젬 — 예약 인원수만큼 코드 꽂고 전원 ON</div><div class="sub">그날 바디 예약이 2명이면 2대, 4명이면 4대. 정상 작동까지 확인</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">온열 도기 예열 (복부용)</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">조명 켜고 조도 낮춰 아늑하게</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">그날 온도에 맞춰 따뜻하게 / 시원하게 맞춰두기</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">가운·수건·사물함 키 재고 확인</div></div></div>
+      <div class="rule-card soft">
+        <div class="rc-hd">🔊 음악 소리 크기 — 전 층 공통</div>
+        <b>누워 있는 손님 기준</b>으로 맞추세요. 서서 들으면 적당해도 누우면 귀에 거슬릴 수 있습니다.<br>
+        그렇다고 너무 줄이면 <b>바깥 소음이 그대로 들어옵니다.</b> 그러면 쉬러 온 느낌이 사라집니다.<br><br>
+        기준은 <b>「바깥 소리를 덮어주되, 음악이 있는지 의식되지 않는 정도」</b> — 화이트 노이즈처럼.
+      </div>
     </div>
 
 
@@ -340,27 +356,40 @@
       <div class="phase-hd ph-close"><span>🌙 마감 정리</span></div>
       <div class="note">* 전원과 문단속이 핵심. 베드·기기 청소는 「🧽 청소·정리」 탭에 모아뒀습니다.</div>
 
-
       <div class="sec-hd">4층 바디케어 <span class="badge badge-body">바디 진행한 날</span></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">온열 도기·기기 전원 OFF + 오일 테스터 정리</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">바디 쓴 자리 전부 정리</div><div class="sub">오일을 쓰는 방이라 하루 쓰면 티가 많이 납니다</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">바닥에 떨어진 머리카락 줍기</div><div class="sub"><span class="warn-txt">특히 베드 아래와 구석</span> — 오일 때문에 바닥에 들러붙습니다</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">온열 도기·기기 전원 OFF</div></div></div>
 
-      <div class="sec-hd">전원 OFF</div>
+      <div class="sec-hd">전원 OFF — 하나도 빠짐없이</div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">배경음악 끄기</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">보일러 / 라디에이터 / 냉방기기 OFF</div><div class="sub"><span class="warn-txt">⚠ 오래된 건물 — 전압 약해 정전 위험. 반드시 확인</span></div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">장판 끄기</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">세라젬 전원 OFF</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">보일러 / 라디에이터 / 냉방기기 OFF</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">전기장판 끄기</div><div class="sub"><span class="warn-txt">⚠ 무조건 — 켜둔 채 퇴근하면 화재로 이어집니다</span></div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">세라젬 전원 + 멀티탭까지 OFF</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">포트기 코드 뽑기</div><div class="sub"><span class="warn-txt">⚠ 화재 원인 — 반드시 뽑을 것!</span></div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">모든 조명 OFF</div></div></div>
+      <div class="rule-card">
+        <div class="rc-hd">⚡ 왜 하나씩 다 확인해야 하냐면</div>
+        오래된 건물이라 <b>전압이 약합니다.</b> 기기를 켜둔 채로 두면 다음 날 갑자기 내려가거나
+        정전이 날 수 있습니다. 영업 중에 그러면 손님을 눕혀둔 채로 멈춥니다.<br>
+        <b>눈으로 하나씩 확인하고 나가세요.</b>
+      </div>
+
+      <div class="sec-hd">🛏️ 베딩 정리 <span class="badge">★ 제일 중요</span></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">베드 반듯하게 정리 + 눌린 자국 펴기</div><div class="sub">다음 날 아침 첫 손님이 보는 게 이겁니다</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">섬유향수 또는 탈취제 뿌리기</div></div></div>
 
       <div class="sec-hd">문 닫기 전</div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">문 바깥쪽 잘 보이는 곳에 안내문 걸기</div><div class="sub"><span class="warn-txt">⚠ 꼭 — 마감 후 오시는 손님이 헛걸음하지 않게</span></div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">에어컨에 에어컨 탈취제 뿌리기</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">차·음료 부족할 것 같으면 미리 만들어 놓기</div><div class="sub">내일 아침에 허둥대지 않게</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">직원 대기실 환기 + 정리 정돈</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">내일 쓸 모델링팩·물 미리 채워놓기</div><div class="sub">많이 바쁜 날만 아니면 — 내일 오픈이 훨씬 수월해집니다</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">에어컨에 에어컨 탈취제 뿌리기 <span class="season-tag st-summer">☀️ 여름</span></div><div class="sub">여름에만 — 겨울에는 안 해도 됩니다</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">직원 대기실 환기 + 정리</div><div class="sub"><b>내가 쓴 것은 내가 정리.</b> 컵, 간식, 벗어둔 것 — 자기가 꺼낸 건 자기가 넣고 가기</div></div></div>
 
       <div class="sec-hd">마무리</div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">전자기기 배터리 70% 이하면 충전</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">근무복 탈의 후 정리</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">일주일 입은 근무복은 본인이 가져가서 세탁</div><div class="sub"><b>본인이 입은 옷입니다.</b> 쉬는 날에 빨아서 다음 주에 입고 오기</div></div></div>
 
     </div>
   </div>
@@ -379,48 +408,56 @@
         <b>둘이 같이 안쪽으로 들어가지 않습니다.</b> 한 명은 반드시 3층 응대 공간에 남아 있기.
       </div>
       <div class="freq-hd f-day">🔁 매일 — 그날 다 하면 다음 날 새로 시작</div>
+
       <div class="sec-hd">3층 케어룸</div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">침구·베드 먼지·머리카락 돌돌이로 제거</div><div class="sub">하루에 여러 번 — 손님 나가면 바로. 눈에 보이면 그때그때</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">베개·침구에 묻은 팩제 물티슈로 제거</div><div class="sub">안 지워지면 그냥 두지 말고 빨래통에 넣기</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">베드 <b>아래쪽</b>과 구석 — 머리카락·굳은 팩제</div><div class="sub"><span class="warn-txt">하얗게 굳은 팩제는 멀리서도 보입니다.</span> 누우러 가는 손님 눈높이에 제일 잘 띄는 자리</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">베개·침구에 묻은 팩제 제거</div><div class="sub">물티슈 → 안 지워지면 손으로 문질러보기 → 그래도 안 되면 <b>세탁실 갈 세탁물 모아두는 곳에</b> 넣기. 그냥 두지 않기</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">눌린 자국 평평하게 + 침구 반듯하게 + 섬유탈취제</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">웨건 정리 + 화장품 뚜껑 닫기</div><div class="sub">겉에 보이는 부분이 정말 중요합니다</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">웨건·서랍 전부 꺼내서 정리</div><div class="sub">매일 하는 게 결국 제일 빠릅니다</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">향 받침대 닦기</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">고무볼·스파튤라 알콜 뿌려서 건조</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">해면 세척 후 제자리 / 일회용은 폐기</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">태블릿 액정 닦기</div><div class="sub">화장지에 손소독제 묻혀서</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">거울 얼룩·지문 제거</div><div class="sub">더러운 거울을 손님에게 건네지 않기</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">거울 얼룩·지문 제거</div><div class="sub"><span class="warn-txt">제발 — 더러운 거울을 손님에게 건네지 않기</span></div></div></div>
+
       <div class="sec-hd">대기실 · 필라테스 룸 · 화장실</div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">대기실 바닥 쓸기 + 물걸레</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">대기실 카펫 청소기로 밀기 <span class="season-tag st-winter">❄️ 겨울</span></div><div class="sub">겨울에 깔아둔 카펫 — 먼지가 그대로 쌓입니다</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">필라테스 룸 바닥 머리카락·먼지 쓸기</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">고객 신발 놓는 곳 정리 + 먼지 제거</div><div class="sub">지저분하면 첫인상이 무너짐 — 가지런히·깨끗하게</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">테이블·소파 먼지 닦기 + 찻잔 정리</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">테이블·소파 먼지 닦기 + 찻잔 정리</div><div class="sub">찻잔은 정해둔 자리에 — 다음 사람이 찾게</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">화장실 변기·세면대 닦기 + 바닥 물기 제거</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">화장실 휴지 부족하면 예비분 놓아두기</div><div class="sub">대기 공간 바로 옆이라 손님이 다 봅니다</div></div></div>
+
       <div class="sec-hd">쓰레기 · 걸레</div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">공동 쓰레기통 쓰레기 눌러서 정리</div><div class="sub">직원 룸 뒤</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">쓰레기통 주변 정리</div><div class="sub">바닥에 떨어진 휴지·쓰레기 치우기</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">쓰레기통 <b>주변</b>도 정리</div><div class="sub"><span class="warn-txt">던져놓고 안 치운 팩제·휴지</span> — 통에 넣은 걸로 끝이 아닙니다</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">직원 대기실 안쪽 배수망 비우기</div><div class="sub">팩 찌꺼기 눌러서 물기 빼고 버리기</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">배수망 비운 뒤 <b>거름망 새것으로 채워놓기</b></div><div class="sub"><span class="warn-txt">비우고 안 끼워두면 다음 사람이 그대로 쏟습니다</span></div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">사용한 걸레 베란다에 널어놓기</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">베란다에 마른 걸레 접어서 제자리에</div></div></div>
+
       <div class="sec-hd">4층 바디케어 <span class="badge badge-body">바디 있는 날</span></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">세라젬 표면 소독</div></div></div>
       <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">린넨·수건 교체</div></div></div>
-      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">공기압(에어셀) 위생 커버 교체</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">공기압(에어셀) 위생 커버 닦기</div><div class="sub"><b>교체는 안 해도 됩니다.</b> 마른 천이나 물티슈로 한 번씩 닦아만 주기</div></div></div>
+      <div class="item" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">4층 바닥 머리카락 줍기</div></div></div>
       <div class="freq-hd f-few">📅 주 2~3회 — 이번 주 안에 목표 횟수만 채우면 됩니다</div>
       <div class="note">* 요일은 정해져 있지 않습니다. 한 번 할 때마다 눌러주세요. 일요일 밤에 새 주로 넘어갑니다.</div>
       <div class="item" data-freq="w" data-goal="2" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">3·4층 케어 공간 베딩 전부 끌어내서 바닥·구석 청소</div><div class="sub">손님 없는 시간에 — 한 명은 3층에 남기</div></div></div>
       <div class="item" data-freq="w" data-goal="2" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">계단 쓸고 물걸레 + 은색 손잡이 지문 제거</div><div class="sub">1층까지는 아니어도 우리 층은 깨끗하게</div></div></div>
+      <div class="item" data-freq="w" data-goal="2" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">3·4층 계단 카펫 청소기로 밀기</div><div class="sub"><span class="warn-txt">비 온 날 특히</span> — 신발에 묻어온 모래·흙이 카펫에 그대로 쌓입니다</div></div></div>
       <div class="item" data-freq="w" data-goal="2" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">4층 화장실 청소</div><div class="sub">물때·거뭇한 자국까지 제거</div></div></div>
       <div class="freq-hd f-week">🗓️ 주 1회 — 이번 주에 한 번만 하면 됩니다</div>
-      <div class="item" data-freq="w" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">3·4층 창문 닦기</div><div class="sub">바깥 배경이 보이는 창 — 손님 눈에 그대로 들어옵니다</div></div></div>
-      <div class="item" data-freq="w" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">3·4층 외부 벽면 물걸레</div></div></div>
+      <div class="item" data-freq="w" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">3·4층 창문 <b>안쪽만</b> 닦기</div><div class="sub">바깥쪽은 안 해도 됩니다. 안쪽만 깨끗해도 바깥 풍경이 살아납니다</div></div></div>
+      <div class="item" data-freq="w" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">3·4층 계단 외부 벽면 물걸레</div><div class="sub">올라오면서 손이 닿는 면</div></div></div>
       <div class="item" data-freq="w" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">4층 올라가는 계단 청소</div><div class="sub">맨발로 다니는 곳입니다</div></div></div>
       <div class="item" data-freq="w" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">1층 유리 현관문 닦기</div><div class="sub">너무 더러우면</div></div></div>
-      <div class="item" data-freq="w" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">아로마 미스트 새로 만들기</div><div class="sub">이전 것 버리고 → 물 가득 → 유칼립투스·로즈마리·타임 2~3방울씩 넣고 섞기</div></div></div>
       <div class="item" data-freq="w" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">틀니세정제로 통·스파튤라 모아서 세정</div></div></div>
       <div class="item" data-freq="w" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">쓰레기통 냄새나면 세척</div><div class="sub">베란다에 말린 뒤 제자리에</div></div></div>
       <div class="item" data-freq="w" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">냉장고 정리</div><div class="sub">간식·음료 중 유통기한 지난 것과 쓰레기 버리기</div></div></div>
-      <div class="item" data-freq="w" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">웨건·서랍 전부 꺼내서 정리</div></div></div>
       <div class="item" data-freq="w" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">부족한 소모품 매니저 단톡방에 올리기</div><div class="sub">해면 · 화장솜 · 마스크팩 · 가운 · 수건 · 오일</div></div></div>
       <div class="freq-hd f-month">🈷️ 한 달에 1~2번</div>
       <div class="item" data-freq="m" data-goal="2" onclick="t(this)"><div class="cb"><svg class="ck-svg ck" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="lbl">전체 화장품 개수·수량 체크</div></div></div>
@@ -1064,6 +1101,25 @@
       <div class="sk-cap"><b>기억할 것 하나</b> — 확실하지 않으면 비워두세요. <b>틀린 글자보다 빈칸이 낫습니다.</b> 다만 「없음」이 있는 칸은 없으면 「없음」을 눌러주세요 — 비워두면 안 본 것이 됩니다.</div>
     </div>
 
+    <div class="phase">
+      <div class="phase-hd ph-care"><span>✍️ 한 줄 소견 — 실력은 여기서 늡니다</span></div>
+      <div class="rule-card">
+        <div class="rc-hd">체크만 해도 기록은 됩니다. 그런데 거기서 멈추면 실력은 안 늘어요.</div>
+        버튼을 누르는 건 <b>남이 정해둔 칸에 집어넣는 일</b>입니다. 한 줄을 직접 쓰는 건
+        <b>내가 본 것을 내 문장으로 만드는 일</b>이고요. 그 차이가 1년 뒤에 벌어집니다.<br><br>
+        길게 쓰지 마세요. <b>딱 한 줄.</b> 메모 칸에 그날 느낀 것을 적으면 됩니다.
+      </div>
+      <div class="note">* 정답이 없는 칸입니다. 틀려도 됩니다. 안 쓰는 것만 손해예요.</div>
+      <div class="sec-hd">이렇게 쓰면 됩니다</div>
+      <div class="sk-row"><span class="sk-k">놀란 것</span><span class="sk-v">내가 본 손님들 중에 건조함이 제일 심했다<em>기준이 생깁니다 — 「제일」을 쓰려면 그동안 본 걸 떠올려야 하니까</em></span></div>
+      <div class="sk-row"><span class="sk-k">손에 닿은 느낌</span><span class="sk-v">만지자마자 기름이 확 올라왔다<em>눈으로 본 것과 손으로 느낀 게 다를 때가 많습니다</em></span></div>
+      <div class="sk-row"><span class="sk-k">나라·지역 패턴</span><span class="sk-v">네덜란드 손님들은 홍조가 유독 심하다<em>쌓이면 다음 손님을 보기 전에 예상이 됩니다</em></span></div>
+      <div class="sk-row"><span class="sk-k">예상이 빗나갔을 때</span><span class="sk-v">지성인 줄 알았는데 수분 부족형 지성이었다<em>틀린 기록이 제일 많이 남습니다</em></span></div>
+      <div class="sk-row"><span class="sk-k">케어 중 바뀐 것</span><span class="sk-v">클렌징 끝나니까 홍조가 가라앉았다<em>제품이 맞았는지 아닌지의 단서</em></span></div>
+      <div class="sk-cap"><b>한 달쯤 쌓이면</b> 본인이 쓴 걸 쭉 읽어보세요. 같은 말이 반복되는 지점이 있을 겁니다.
+      그게 <b>본인이 보는 눈이 생긴 자리</b>입니다. 거기서부터 상담이 달라집니다.</div>
+    </div>
+
   </div>
 
   <div class="tab-panel" id="tab-menu">
@@ -1279,7 +1335,7 @@ const firebaseConfig = {
 const db = getDatabase(initializeApp(firebaseConfig));
 
 /* ═══════ 상수 ═══════ */
-const COLORS = ['#3E8E7E','#7A5B9E','#5B7FA6','#C2745B','#4A7C59','#96707F'];
+const COLORS = ['#3E8E7E','#7A5B9E','#5B7FA6','#C2745B','#4A7C59','#96707F','#8C5A3C'];
 const DEFAULT_STAFF = [
   { id:'s1', name:'혜주', init:'혜', order:1, active:true },
   { id:'s2', name:'진모', init:'진', order:2, active:true },
@@ -1300,7 +1356,20 @@ let MONTH  = {};          // 이번 달 청소 기록
 let MONDAY = mondayKey(new Date());
 let MONKEY = monthKey(new Date());
 let ME = null;
+let ME_DAY = '';          // 내가 누구인지 고른 날짜
+let FREE  = null;         // 직접 입력한 이름 (명단에 없는 사람)
+/* 공용 기기 — 하루가 바뀌면 「나는?」으로 되돌립니다.
+   하루 안에서는 한 번만 누르면 됩니다. */
+function meStale(){ return !ME_DAY || ME_DAY !== dayKey(new Date()); }
+function touchMe(){ ME_DAY = dayKey(new Date()); try{ localStorage.setItem('laurel_me_day', ME_DAY); }catch(e){} }
+function applyFree(){ if (FREE && FREE.id) STAFF[FREE.id] = FREE; }
 try { ME = localStorage.getItem('laurel_me') || null; } catch(e){}
+try { ME_DAY = localStorage.getItem('laurel_me_day') || ''; } catch(e){}
+try { const f = localStorage.getItem('laurel_free'); if (f) FREE = JSON.parse(f); } catch(e){}
+if (ME && meStale()){                       // 어제 켜둔 채 나갔을 때 — 아침에 깨끗하게 시작
+  ME = null; ME_DAY = '';
+  try { localStorage.removeItem('laurel_me'); localStorage.removeItem('laurel_me_day'); } catch(e){}
+}
 
 function dayKey(d){
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1428,6 +1497,7 @@ function paintMe(){
          (isMe ? ' style="background:'+colorOf(s)+'"' : '') +
          ' onclick="pickMe(\''+s.id+'\')" title="'+esc(s.name)+'">'+esc(initOf(s))+'</button>';
   });
+  h += '<button class="init freebtn" onclick="typeMe()" title="명단에 없는 사람 — 이름 직접 입력">✎</button>';
   if (ME && STAFF[ME]) h += '<span class="melbl">' + esc(STAFF[ME].name) + '</span>' +
                             '<button class="swapme" onclick="pickMe(null)">바꾸기</button>';
   bar.innerHTML = h;
@@ -1443,6 +1513,7 @@ function paintTeam(){
 
 /* ═══════ 체크 ═══════ */
 window.t = async function(el){
+  if (ME && meStale()) pickMe(null);     // 날짜가 바뀌었으면 어제 사람으로 기록되지 않게
   if (!ME || !STAFF[ME]){
     document.getElementById('needMe').style.display = '';
     document.getElementById('meBar').scrollIntoView({ behavior:'smooth', block:'center' });
@@ -1450,6 +1521,7 @@ window.t = async function(el){
   }
   const id = el.dataset.id;
   const s = STAFF[ME];
+  touchMe();
   if (el.dataset.freq){ return tapWeekly(el, s); }
   const on = !CHECKS[id];
   // 먼저 화면부터 (느낌이 즉각적이도록)
@@ -1499,8 +1571,31 @@ async function tapWeekly(el, s){
 
 window.pickMe = function(id){
   ME = id;
+  if (id) touchMe(); else { ME_DAY = ''; try{ localStorage.removeItem('laurel_me_day'); }catch(e){} }
   try { id ? localStorage.setItem('laurel_me', id) : localStorage.removeItem('laurel_me'); } catch(e){}
   paintMe();
+};
+
+/* 명단에 없는 사람 — 이름을 직접 적습니다.
+   같은 이름은 항상 같은 색으로 나오게 이름에서 색을 뽑습니다. */
+window.typeMe = function(){
+  const raw = prompt('이름을 적어주세요\n(명단에 있으면 위 글자 버튼을 누르는 쪽이 빠릅니다)', FREE ? FREE.name : '');
+  // 띄어쓰기는 전부 지웁니다 — 「하 나」와 「하나」가 다른 사람이 되지 않게
+  const nm = (raw || '').replace(/\s+/g,'').slice(0,10);
+  if (!nm) return;
+  const norm = x => String(x||'').replace(/\s+/g,'');
+  const hit = Object.values(STAFF).find(x => x && !x.free && norm(x.name) === nm);
+  if (hit){                                     // 명단에 있는 이름이면 그 사람으로
+    if (FREE && STAFF[FREE.id]) delete STAFF[FREE.id];
+    FREE = null; try{ localStorage.removeItem('laurel_free'); }catch(e){}
+    pickMe(hit.id); return;
+  }
+  if (FREE && STAFF[FREE.id]) delete STAFF[FREE.id];   // 직접 입력은 한 명만 남깁니다
+  const hv = hash(nm);
+  FREE = { id:'free_'+hv, name:nm, init:nm.slice(0,1), order:(hv.charCodeAt(0)%COLORS.length)+1, free:true };
+  STAFF[FREE.id] = FREE;
+  try { localStorage.setItem('laurel_free', JSON.stringify(FREE)); } catch(e){}
+  pickMe(FREE.id);
 };
 
 /* ═══════ 진행률 · 탭 ═══════ */
@@ -1612,11 +1707,13 @@ onValue(ref(db, 'schedule/staff'), snap => {
     STAFF = {};
     DEFAULT_STAFF.forEach(s => STAFF[s.id] = s);
   }
+  applyFree();
   if (ME && !STAFF[ME]) { ME = null; try{ localStorage.removeItem('laurel_me'); }catch(e){} }
   paintMe();
   paint();
 }, err => {
   STAFF = {}; DEFAULT_STAFF.forEach(s => STAFF[s.id] = s);
+  applyFree();
   paintMe(); paint();
   console.error('[laurel] 직원 목록 실패', err);
 });
